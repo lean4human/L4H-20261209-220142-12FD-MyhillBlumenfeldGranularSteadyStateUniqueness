@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220142-12FD-MyhillBlumenfeldGranularSteadyStateUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $C\\ge 3$ and every choice of strictly positive, time-independent merging and splitting rates for the admissible processes, the cell-order dynamics of a two-dimensional granular system has exactly one physical steady state $Q=(Q_3,\\ldots,Q_C)$.",
+          "title": "Myhill–Blumenfeld conjecture on uniqueness of physical steady states in two-dimensional granular systems",
+          "value": "The conjecture asks whether specifying the merge and split rates determines a single physical steady-state distribution of cell orders."
+        },
+        "zh": {
+          "statement": "对任意整数 $C\\ge 3$，给每种允许的过程指定任意一对严格为正、与时间无关的合并与分裂速率。猜想二维颗粒体系的胞元阶数动力学恰有一个物理稳态 $Q=(Q_3,\\ldots,Q_C)$。",
+          "title": "Myhill–Blumenfeld 二维颗粒体系物理稳态唯一性猜想",
+          "value": "此猜想问，给定合并与分裂速率后，是否就能唯一确定稳态下各阶胞元所占的比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex D. C. Myhill",
+          "Raphael Blumenfeld"
+        ],
+        "locator": "§I.D, p. 4, paragraph beginning “Based on these investigations”. Restated in §III, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Myhill and Blumenfeld posed the constant-rate conjecture. Their paper proves uniqueness within the detailed-balance class and, for C = 6 and C = 7, uniqueness among all physical steady states when a detailed-balance steady state exists (§§I.B–I.C). TrureTuring’s fixed Lean declaration gives two distinct positive normalized steady states at C = 10 for the same strictly positive rates, refuting the conjecture.",
+        "revision": "f70f53570fc8ecba600ae8d4d689041d0121bccc",
+        "sha256": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad"
+      },
+      "state": "preparing",
+      "target_digest": "2b334b9c64ad940cded504de79fe237688064e58dc3caeee32c9f9c247b1691e"
+    }
+  }
 }
