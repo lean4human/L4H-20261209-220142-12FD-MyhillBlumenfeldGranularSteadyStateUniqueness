@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At C = 3 no pair can have product order at most three. The positive-rate premise is then a universal condition over an empty set.",
+      "clause": "maximum-order-and-rates",
+      "conclusion": "For each admissible choice of constant rates the existential and uniqueness obligations follow in the body of the frozen proposition.",
+      "definitions": "PositiveRates in lines 35–38 tests both directions for every representative in J. The functions carry order indices alone, expressing time independence.",
+      "dependencies": "The outer premise uses the local positive-rate predicate and finite process set, with rates valued in Mathlib real numbers.",
+      "hypotheses": "The strict inequalities encode the archived rate domain. The paper says any constant rates and discusses nonnegative rates, so the frozen positive domain is explicitly restricted.",
+      "nonvacuity": "Taking every p and q value to be one shows the positive-rate premise is satisfiable for every maximum order in the declared range.",
+      "quantifiers": "The outer quantifier ranges over every natural maximum order satisfying 3 ≤ C, then over arbitrary pairs of real-valued rate functions for that maximum.",
+      "scope_and_credit": "The rate quantification follows §I.D and the archived positivity reading. The original conjecture is credited to Myhill and Blumenfeld.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible pair is (3,3) at C = 4. Diagonal pairs and pairs whose product order equals C are included by weak inequalities.",
+      "clause": "admissible-processes",
+      "conclusion": "The same filtered finite set indexes the positive rate constraints and the total-flux sum over all possible processes in Eq. (1).",
+      "definitions": "A sorted pair records a reversible merger and splitting process exactly once. The product order is i+j−2 and each reactant lies between three and C.",
+      "dependencies": "The product of two inclusive Finset intervals and a filter encode the integer pair domain using natural numbers, which suffice on these bounds.",
+      "hypotheses": "Both reactants have order at least three. Together with the product bound this implies each reactant is at most C, accounting for the two closed Lean intervals.",
+      "nonvacuity": "The process domain is empty at C = 3 and contains (3,3) for every C of at least four. The sums and rate hypothesis handle both cases.",
+      "quantifiers": "The process set is formed for each maximum order C and ranges over all pairs i,j with 3 ≤ i ≤ j and i+j−2 ≤ C.",
+      "scope_and_credit": "The process convention follows the Introduction and §I.A, including one entry per reversible process in the renormalization sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal reactant orders use the same representative and give a squared forward factor. A process with product order C uses Q_C in its reverse term.",
+      "clause": "symmetric-net-flux",
+      "conclusion": "The forward term uses both reactant fractions and the reverse term uses the product fraction. The same flux feeds the gain and loss contributions.",
+      "definitions": "The flux is p_{i,j}Q_iQ_j minus q_{i,j}Q_{i+j−2}. The definition retrieves rate data at the sorted pair through min and max.",
+      "dependencies": "The flux uses real multiplication and subtraction, natural-number order arithmetic and the symmetric choice of rate arguments through min and max.",
+      "hypotheses": "Rate data are specified on the representatives in J. Gain and loss use the same rates for the two index orders after sorting.",
+      "nonvacuity": "The flux is defined algebraically for any state and can take either sign. Vanishing of an individual flux is allowed.",
+      "quantifiers": "For every admissible pair and every state, the process flux is evaluated at its two reactant indices and its determined product index.",
+      "scope_and_credit": "The net flux and reverse source order come from §I.A and agree with the flux symbols in Eq. (2), which identify the loss indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3 the gain sum is empty and at k = C the loss sum is empty. At the equal-reactant loss index i = 2k−2, the loss multiplicity is two.",
+      "clause": "complete-stationarity-equation",
+      "conclusion": "Stationary sets the full Eq. (1) right-hand side equal to zero, preserving the renormalization term. In the loss the reverse splitting factor is Q_i.",
+      "definitions": "The right-hand side is a half-weighted gain sum, minus the loss sum, plus Q_k times the total process flux. Delta gives the diagonal counting factors.",
+      "dependencies": "The formula uses local definitions for the process set, the real Kronecker delta and symmetric flux, with Mathlib inclusive interval sums.",
+      "hypotheses": "Inside the gain sum i ≤ k−1 and inside the loss sum i ≥ k+1. These bounds justify the natural subtractions for complementary reactant orders.",
+      "nonvacuity": "All positive rate choices on J give a defined right-hand side. Stationarity tests full balance and admits candidates with nonzero individual fluxes.",
+      "quantifiers": "Stationary at lines 44–48 requires the right-hand side to vanish for every k in the inclusive range from three through C.",
+      "scope_and_credit": "Eq. (1) supplies the evolution and renormalization term. The §I.A flux definition and Eq. (2) identify the reverse loss flux as splitting from order i.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At C = 3 the normalization fixes Q_3 = 1 and positivity holds. When C is larger, positivity and normalization force all coordinates below one.",
+      "clause": "physical-state",
+      "conclusion": "A witness satisfies both physical conditions alongside the full stationary equations and the uniqueness obligation in wishpool_target_prop.",
+      "definitions": "The vector Q is represented by a function from natural-number orders to real fractions. Its physical data are exactly the coordinates from 3 through C.",
+      "dependencies": "The local state predicate uses the Mathlib real order and the inclusive finite interval sum for normalization.",
+      "hypotheses": "Every physical coordinate must be strictly positive and their total must be one. Both the existence witness and each compared state satisfy this predicate.",
+      "nonvacuity": "For every C ≥ 3 the uniform distribution on C−2 coordinates satisfies the physical conditions. Stationarity imposes a further requirement.",
+      "quantifiers": "Physical checks positivity at all natural orders k satisfying 3 ≤ k ≤ C and takes a sum over precisely that interval.",
+      "scope_and_credit": "The strict positive real interpretation appears in §III. The normalization condition is in §I.A and follows from taking fractions of the total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise comparison includes the first and last orders, which coincide at C = 3. Values outside the interval are free.",
+      "clause": "exists-and-unique",
+      "conclusion": "The Lean conjunction asserts existence of a physical stationary state and pointwise equality of every qualifying comparator to that witness.",
+      "definitions": "Uniqueness of the finite vector means equality at every k from three through C. Extensions outside those orders carry no physical coordinates.",
+      "dependencies": "The conclusion uses the frozen Physical and Stationary predicates and pointwise equality of reals, supported by the two declared Mathlib imports.",
+      "hypotheses": "Both Q and Q′ must satisfy the positive normalized state condition and the full stationary equations for the same C, p and q.",
+      "nonvacuity": "Existence is still required for every permitted rate assignment. The C = 3 normalized coordinate gives a concrete stationary instance.",
+      "quantifiers": "The target requires a witness Q for each fixed C,p,q meeting the premise, then quantifies over every other real-valued state Q′ for those rates.",
+      "scope_and_credit": "The exactly-one reading follows §I.D and §III. TrureTuring refutes the at-most-one consequence. The conditional claim of §I.C has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "86bc39c71b1a41230e11e497c3e9af7dc89d7be45812001f192b3a0c686a78fe",
+  "repository": "lean4human/L4H-20261209-220142-12FD-MyhillBlumenfeldGranularSteadyStateUniqueness",
+  "reviewer_operation": "site-review-ehK0s-MwrMNbV4bU78ccSEm3AsTvb2nqxMdWDXTgp7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The §I.D conjecture and §III restatement impose universal finite maximum order and constant-rate quantifiers, plus one physical steady state for each rate assignment. The frozen reading explicitly specializes to strictly positive rate assignments, following the archive within the paper’s nonnegative rate discussion. The Introduction supplies the merge and split processes, counting weights and renormalization in Eq. (1). The net flux in §I.A and the loss sum of Eq. (2) identify the product-order fraction in the reverse loss term. The normalization constraint and §III positive real condition fix the physical state predicate. Lean requires a stationary witness and uniqueness on every physical coordinate, without a detailed-balance premise. The §I.C conditional conjecture has its own paper coordinate, and the fixed disproof applies to the frozen positive-rate target and the broader constant-rate conjecture.",
+  "source_digest": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad",
+  "target_id": "proposition"
+}
