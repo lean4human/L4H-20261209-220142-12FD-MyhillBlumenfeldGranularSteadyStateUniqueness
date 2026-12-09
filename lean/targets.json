@@ -24,6 +24,30 @@
           "value": "此猜想问，给定合并与分裂速率后，是否就能唯一确定稳态下各阶胞元所占的比例。"
         }
       },
+      "review": {
+        "boundary_cases": "At C = 3 there are no admissible pairs, the stationarity sums are empty, and the only physical coordinate Q_3 is one. At k = 3 the gain sum is empty, and at k = C the loss sum is empty. Each natural-number subtraction sits within its intended range.",
+        "correspondence": {
+          "conclusion": "At each such C and rate assignment, some physical vector makes every component of the complete right-hand side vanish. Every other physical vector stationary for those same rates agrees with it at each order from 3 through C.",
+          "correspondence": "Lean uses a sorted finite process set, symmetric flux, Kronecker weights, the complete gain, loss and renormalization terms, an inclusive physical index interval, and a witness together with coordinatewise uniqueness.",
+          "definitions": "Orders count boundary particles, and Q_k is the fraction of order k. Each admissible reversible process has one representative with i ≤ j and product order i+j−2. Flux is the forward merging term minus the reverse splitting term.",
+          "hypotheses": "For every finite integer maximum C ≥ 3, assign arbitrary time-independent, strictly positive real rates for both directions of every admissible pair. A state is physical when all its coordinates are positive and sum to one.",
+          "reviewer": "site-review-ehK0s-MwrMNbV4bU78ccSEm3AsTvb2nqxMdWDXTgp7w",
+          "scope": "The paper uses nonnegative rates in §§I.B–I.C. The archived formulation quantifies over strictly positive rates, so zero-rate assignments lie outside the frozen proposition. A strictly positive-rate counterexample also falsifies the broader universal reading. The detailed-balance hypothesis in §I.C belongs to a separate conjecture.",
+          "source_statement": "Myhill and Blumenfeld state the constant-rate conjecture in §I.D, p. 4, and restate it for Eq. (1) in §III, p. 5. The frozen README records the strictly positive-rate formulation and reads only one physical solution as exactly one."
+        },
+        "dependencies": "The proposition uses the frozen Mathlib real-number and finite-interval-sum imports and its local definitions. The separate TrureTuring citation supports the disproof at its fixed revision.",
+        "domains": "The bounds on C, k, i and j allow natural-number indices. Rate and state values are real. Only rates on admissible pairs and state values at orders 3 through C enter the equations and the equality test.",
+        "evidence": {
+          "audit_sha256": "9910bc0d5527a0392715a861c07736e4451f68aec7d49215493cdfec650d4193",
+          "owner_pull_request": 1,
+          "proposal_sha256": "86bc39c71b1a41230e11e497c3e9af7dc89d7be45812001f192b3a0c686a78fe"
+        },
+        "nonvacuity": "Strictly positive rate data exist for every C, for instance the all-ones assignments. The physical simplex is nonempty, including the C = 3 distribution. The existence of a stationary vector is part of the conclusion for each rate assignment.",
+        "preparer": "site-publication-f70f53570fc8ecba600ae8d4d689041d0121bccc",
+        "reviewer": "site-review-ehK0s-MwrMNbV4bU78ccSEm3AsTvb2nqxMdWDXTgp7w",
+        "source_sha256": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad",
+        "target_digest": "2b334b9c64ad940cded504de79fe237688064e58dc3caeee32c9f9c247b1691e"
+      },
       "source": {
         "authors": [
           "Alex D. C. Myhill",
@@ -35,7 +59,7 @@
         "revision": "f70f53570fc8ecba600ae8d4d689041d0121bccc",
         "sha256": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b334b9c64ad940cded504de79fe237688064e58dc3caeee32c9f9c247b1691e"
     }
   }
