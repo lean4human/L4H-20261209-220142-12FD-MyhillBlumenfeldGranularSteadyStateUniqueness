@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $C\\ge 3$ and every choice of strictly positive, time-independent merging and splitting rates for the admissible processes, the cell-order dynamics of a two-dimensional granular system has exactly one physical steady state $Q=(Q_3,\\ldots,Q_C)$.",
+      "id": "maximum-order-and-rates",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ C : ℕ, 3 ≤ C →\n    ∀ p q : ℕ → ℕ → ℝ,\n      MyhillBlumenfeld.PositiveRates C p q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cell is a void bounded by particles in contact. Its order is the number of particles in its boundary. Write $Q_k$ for the fraction of cells of order $k$. Count each admissible pair of orders once.\n$$\nJ_C=\\{(i,j)\\in\\mathbb{Z}^2:3\\le i\\le j,\\ i+j-2\\le C\\}.\n$$",
+      "id": "admissible-processes",
+      "lean_fragment": "def MyhillBlumenfeld.J (C : ℕ) : Finset (ℕ × ℕ) :=\n  ((Finset.Icc 3 C).product (Finset.Icc 3 C)).filter\n    (fun a => a.1 ≤ a.2 ∧ a.1 + a.2 - 2 ≤ C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $(i,j)\\in J_C$, the rate $p_{i,j}$ is for merging the two cells into a cell of order $i+j-2$, and $q_{i,j}$ is the reverse splitting rate. The net flux is\n$$\n\\eta_{i,j}(Q)=p_{i,j}Q_iQ_j-q_{i,j}Q_{i+j-2}\\qquad ((i,j)\\in J_C).\n$$\nExtend $\\eta$ symmetrically to the reversed pair of indices. Let $\\delta_{a,b}$ be the Kronecker delta. Use Eq. (1) in the net-flux notation of §I.A and Eq. (2). The loss sum uses $\\eta_{k,i-k+2}(Q)$, whose splitting term is $q_{k,i-k+2}Q_i$.",
+      "id": "symmetric-net-flux",
+      "lean_fragment": "noncomputable def MyhillBlumenfeld.flux\n    (p q : ℕ → ℕ → ℝ)\n    (Q : ℕ → ℝ)\n    (i j : ℕ) : ℝ :=\n  p (min i j) (max i j) * Q i * Q j\n    - q (min i j) (max i j) * Q (i + j - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend $\\eta$ symmetrically to the reversed pair of indices. Let $\\delta_{a,b}$ be the Kronecker delta. Use Eq. (1) in the net-flux notation of §I.A and Eq. (2). The loss sum uses $\\eta_{k,i-k+2}(Q)$, whose splitting term is $q_{k,i-k+2}Q_i$.\n$$\n\\begin{aligned}\n\\dot Q_k={}&\\frac12\\sum_{i=3}^{k-1}\n (1+\\delta_{i,k-i+2})\\eta_{i,k-i+2}(Q)\\\\\n&-\\sum_{i=k+1}^{C}\n (1+\\delta_{i,2k-2})\\eta_{k,i-k+2}(Q)\n +Q_k\\sum_{(i,j)\\in J_C}\\eta_{i,j}(Q).\n\\end{aligned}\n$$\n\nA physical state has real $Q_k>0$ for all $3\\le k\\le C$ and $\\sum_{k=3}^C Q_k=1$. It is a steady state if the full right-hand side vanishes for each $k=3,\\ldots,C$. The conjecture covers steady states with and without detailed balance.",
+      "id": "complete-stationarity-equation",
+      "lean_fragment": "noncomputable def MyhillBlumenfeld.rhs\n    (C : ℕ)\n    (p q : ℕ → ℕ → ℝ)\n    (Q : ℕ → ℝ)\n    (k : ℕ) : ℝ :=\n  (1 / 2 : ℝ) *\n      (∑ i ∈ Finset.Icc 3 (k - 1),\n        MyhillBlumenfeld.flux p q Q i (k - i + 2) *\n          (1 + MyhillBlumenfeld.delta i (k - i + 2)))\n    - (∑ i ∈ Finset.Icc (k + 1) C,\n        MyhillBlumenfeld.flux p q Q k (i - k + 2) *\n          (1 + MyhillBlumenfeld.delta i (2 * k - 2)))\n    + Q k * (∑ a ∈ MyhillBlumenfeld.J C, MyhillBlumenfeld.flux p q Q a.1 a.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A physical state has real $Q_k>0$ for all $3\\le k\\le C$ and $\\sum_{k=3}^C Q_k=1$.",
+      "id": "physical-state",
+      "lean_fragment": "def MyhillBlumenfeld.Physical (C : ℕ) (Q : ℕ → ℝ) : Prop :=\n  (∀ k : ℕ, 3 ≤ k → k ≤ C → 0 < Q k) ∧\n    (∑ k ∈ Finset.Icc 3 C, Q k) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the cell-order dynamics of a two-dimensional granular system has exactly one physical steady state $Q=(Q_3,\\ldots,Q_C)$.",
+      "id": "exists-and-unique",
+      "lean_fragment": "      ∃ Q : ℕ → ℝ,\n        MyhillBlumenfeld.Physical C Q ∧\n        MyhillBlumenfeld.Stationary C p q Q ∧\n        ∀ Q' : ℕ → ℝ,\n          MyhillBlumenfeld.Physical C Q' →\n          MyhillBlumenfeld.Stationary C p q Q' →\n          ∀ k : ℕ, 3 ≤ k → k ≤ C → Q' k = Q k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f70f53570fc8ecba600ae8d4d689041d0121bccc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes existence and uniqueness explicit over positive normalized states for every finite maximum order and every strictly positive constant choice of rates. It keeps all three terms of the evolution equations.",
+      "credit": "Alex D. C. Myhill and Raphael Blumenfeld posed the conjecture in §I.D and restated it in §III of arXiv:2306.10526v2 (2023). The fixed TrureTuring declaration refutes uniqueness with two stationary distributions for the same strictly positive rates at maximum order ten.",
+      "motivation": "The conjecture asks whether fixed merger and splitting rates determine a unique physical stationary distribution of the cell orders.",
+      "statement": "For every integer $C\\ge 3$ and every choice of strictly positive, time-independent merging and splitting rates for the admissible processes, the cell-order dynamics of a two-dimensional granular system has exactly one physical steady state $Q=(Q_3,\\ldots,Q_C)$.",
+      "title": "Myhill–Blumenfeld conjecture on uniqueness of physical steady states in two-dimensional granular systems"
+    },
+    "zh": {
+      "contribution": "冻结命题在任意有限最高阶和严格正的常数速率下，明确要求归一化物理稳态的存在与唯一性，并保留动力学方程的全部三项。",
+      "credit": "Alex D. C. Myhill 与 Raphael Blumenfeld 于 2023 年在 arXiv:2306.10526v2 的 §I.D 提出猜想，在 §III 重述。TrureTuring 的固定声明以最高阶为 10、同一组严格正速率下的两个物理稳态否证唯一性。",
+      "motivation": "这个猜想问，固定合并和分裂速率是否足以唯一确定二维颗粒体系中各阶胞元的物理稳态比例。",
+      "statement": "对任意整数 $C\\ge 3$，给每种允许的过程指定任意一对严格为正、与时间无关的合并与分裂速率。猜想二维颗粒体系的胞元阶数动力学恰有一个物理稳态 $Q=(Q_3,\\ldots,Q_C)$。",
+      "title": "Myhill–Blumenfeld 二维颗粒体系物理稳态唯一性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220142-12FD-MyhillBlumenfeldGranularSteadyStateUniqueness",
+  "review_scope": {
+    "boundary_cases": "At C = 3 there are no admissible pairs, the stationarity sums are empty, and the only physical coordinate Q_3 is one. At k = 3 the gain sum is empty, and at k = C the loss sum is empty. Each natural-number subtraction sits within its intended range.",
+    "correspondence": {
+      "conclusion": "At each such C and rate assignment, some physical vector makes every component of the complete right-hand side vanish. Every other physical vector stationary for those same rates agrees with it at each order from 3 through C.",
+      "correspondence": "Lean uses a sorted finite process set, symmetric flux, Kronecker weights, the complete gain, loss and renormalization terms, an inclusive physical index interval, and a witness together with coordinatewise uniqueness.",
+      "definitions": "Orders count boundary particles, and Q_k is the fraction of order k. Each admissible reversible process has one representative with i ≤ j and product order i+j−2. Flux is the forward merging term minus the reverse splitting term.",
+      "hypotheses": "For every finite integer maximum C ≥ 3, assign arbitrary time-independent, strictly positive real rates for both directions of every admissible pair. A state is physical when all its coordinates are positive and sum to one.",
+      "reviewer": "site-review-ehK0s-MwrMNbV4bU78ccSEm3AsTvb2nqxMdWDXTgp7w",
+      "scope": "The paper uses nonnegative rates in §§I.B–I.C. The archived formulation quantifies over strictly positive rates, so zero-rate assignments lie outside the frozen proposition. A strictly positive-rate counterexample also falsifies the broader universal reading. The detailed-balance hypothesis in §I.C belongs to a separate conjecture.",
+      "source_statement": "Myhill and Blumenfeld state the constant-rate conjecture in §I.D, p. 4, and restate it for Eq. (1) in §III, p. 5. The frozen README records the strictly positive-rate formulation and reads only one physical solution as exactly one."
+    },
+    "dependencies": "The proposition uses the frozen Mathlib real-number and finite-interval-sum imports and its local definitions. The separate TrureTuring citation supports the disproof at its fixed revision.",
+    "domains": "The bounds on C, k, i and j allow natural-number indices. Rate and state values are real. Only rates on admissible pairs and state values at orders 3 through C enter the equations and the equality test.",
+    "nonvacuity": "Strictly positive rate data exist for every C, for instance the all-ones assignments. The physical simplex is nonempty, including the C = 3 distribution. The existence of a stationary vector is part of the conclusion for each rate assignment.",
+    "preparer": "site-publication-f70f53570fc8ecba600ae8d4d689041d0121bccc",
+    "reviewer": "site-review-ehK0s-MwrMNbV4bU78ccSEm3AsTvb2nqxMdWDXTgp7w",
+    "source_sha256": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad",
+    "target_digest": "2b334b9c64ad940cded504de79fe237688064e58dc3caeee32c9f9c247b1691e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex D. C. Myhill",
+      "Raphael Blumenfeld"
+    ],
+    "locator": "§I.D, p. 4, paragraph beginning “Based on these investigations”. Restated in §III, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Myhill and Blumenfeld posed the constant-rate conjecture. Their paper proves uniqueness within the detailed-balance class and, for C = 6 and C = 7, uniqueness among all physical steady states when a detailed-balance steady state exists (§§I.B–I.C). TrureTuring’s fixed Lean declaration gives two distinct positive normalized steady states at C = 10 for the same strictly positive rates, refuting the conjecture.",
+    "revision": "f70f53570fc8ecba600ae8d4d689041d0121bccc",
+    "sha256": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad"
+  },
+  "source_digest": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad",
+  "sources": {
+    "README.md": {
+      "sha256": "407430d1a5358003d9574aa186e766911d3112b12a0ea7aae7074c4d8e05a8ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Real.Basic\nimport Mathlib.Algebra.BigOperators.Intervals\n\nopen scoped BigOperators\n\n/-- Cell-order processes with maximum order C. Each pair is counted once. -/\ndef MyhillBlumenfeld.J (C : ℕ) : Finset (ℕ × ℕ) :=\n  ((Finset.Icc 3 C).product (Finset.Icc 3 C)).filter\n    (fun a => a.1 ≤ a.2 ∧ a.1 + a.2 - 2 ≤ C)\n\nnoncomputable def MyhillBlumenfeld.delta (i j : ℕ) : ℝ :=\n  if i = j then 1 else 0\n\nnoncomputable def MyhillBlumenfeld.flux\n    (p q : ℕ → ℕ → ℝ)\n    (Q : ℕ → ℝ)\n    (i j : ℕ) : ℝ :=\n  p (min i j) (max i j) * Q i * Q j\n    - q (min i j) (max i j) * Q (i + j - 2)\n\nnoncomputable def MyhillBlumenfeld.rhs\n    (C : ℕ)\n    (p q : ℕ → ℕ → ℝ)\n    (Q : ℕ → ℝ)\n    (k : ℕ) : ℝ :=\n  (1 / 2 : ℝ) *\n      (∑ i ∈ Finset.Icc 3 (k - 1),\n        MyhillBlumenfeld.flux p q Q i (k - i + 2) *\n          (1 + MyhillBlumenfeld.delta i (k - i + 2)))\n    - (∑ i ∈ Finset.Icc (k + 1) C,\n        MyhillBlumenfeld.flux p q Q k (i - k + 2) *\n          (1 + MyhillBlumenfeld.delta i (2 * k - 2)))\n    + Q k * (∑ a ∈ MyhillBlumenfeld.J C, MyhillBlumenfeld.flux p q Q a.1 a.2)\n\ndef MyhillBlumenfeld.PositiveRates\n    (C : ℕ)\n    (p q : ℕ → ℕ → ℝ) : Prop :=\n  ∀ a ∈ MyhillBlumenfeld.J C, 0 < p a.1 a.2 ∧ 0 < q a.1 a.2\n\ndef MyhillBlumenfeld.Physical (C : ℕ) (Q : ℕ → ℝ) : Prop :=\n  (∀ k : ℕ, 3 ≤ k → k ≤ C → 0 < Q k) ∧\n    (∑ k ∈ Finset.Icc 3 C, Q k) = 1\n\ndef MyhillBlumenfeld.Stationary\n    (C : ℕ)\n    (p q : ℕ → ℕ → ℝ)\n    (Q : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 3 ≤ k → k ≤ C → MyhillBlumenfeld.rhs C p q Q k = 0\n\n/-- The conjecture in §I.D, with existence and uniqueness on the physical cell orders. -/\ndef wishpool_target_prop : Prop :=\n  ∀ C : ℕ, 3 ≤ C →\n    ∀ p q : ℕ → ℕ → ℝ,\n      MyhillBlumenfeld.PositiveRates C p q →\n      ∃ Q : ℕ → ℝ,\n        MyhillBlumenfeld.Physical C Q ∧\n        MyhillBlumenfeld.Stationary C p q Q ∧\n        ∀ Q' : ℕ → ℝ,\n          MyhillBlumenfeld.Physical C Q' →\n          MyhillBlumenfeld.Stationary C p q Q' →\n          ∀ k : ℕ, 3 ≤ k → k ≤ C → Q' k = Q k\n",
+    "state": "preparing",
+    "target_digest": "2b334b9c64ad940cded504de79fe237688064e58dc3caeee32c9f9c247b1691e"
+  },
+  "target_id": "proposition"
+}
